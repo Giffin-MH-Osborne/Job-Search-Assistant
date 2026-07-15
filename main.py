@@ -46,7 +46,7 @@ def is_section_header(line):
 
     return any(keyword in words for keyword in SECTION_KEYWORDS) and (len(words) < 3)
 
-def process_lines(lines):
+def extract_posting_sections(lines):
     sections = {}
     current_section = "general"
 
@@ -61,9 +61,11 @@ def process_lines(lines):
             sections[current_section].append(line)
     return sections
 
+
+
 def start():
     lines = process_posting()
-    sections = process_lines(lines)
+    sections = extract_posting_sections(lines)
 
     for section_name, section_lines in sections.items():
         print(f"===={section_name}====")
