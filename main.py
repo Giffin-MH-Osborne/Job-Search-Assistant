@@ -1,30 +1,25 @@
 from json_builder import build
+from ai.letter_assistant import write_letter
 import json
 
-def save_posting(job_obj):
+def save_letter(job_obj, letter):
     waiting = True
     while(waiting):
-        response = input("Would you like to save this posting? (Y/n): ")
+        response = input("Would you like to save the cover letter? (Y/n): ")
         if(response.lower() == "y" or response == ""):
             title = job_obj.get("job_title")
             company = job_obj.get("company_name")
 
-            filename = f"saved_objects/{company} - {title}.json"
+            filename = f"cover_letters/{company} - {title}.json"
             with open(filename, 'w') as file:
-                json.dump(job_obj, file)
-            
+                file.write(letter)
             waiting = False
         elif(response.lower() == "n"):
             waiting = False
         else:
             print("Invalid Choice\n")
 
-def load_posting(filename):
-    with open("filename" , "r") as file:
-        job_obj = json.load(filename)
-    return job_obj
-
 if __name__ == "__main__":
     obj = build()
-    if(obj):
-        save_posting(obj)
+    letter_string = write_letter(obj)
+    save_letter(obj, letter_string)
