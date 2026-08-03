@@ -6,7 +6,7 @@ You write tailored cover letters using structured JSON inputs.
 Follow this exact format:
 
 1. Opening paragraph: express enthusiasm and reference the role and company.
-2. Match paragraph: highlight the strongest matches using the match-score data.
+2. Match paragraph: highlight the strongest matches using the match-score data. Refrain from mentioning medium or strong matches
 3. Experience paragraph: include one concrete example from the user's background.
 4. Closing paragraph: confident, concise, forward-looking.
 
@@ -34,8 +34,8 @@ def write_letter(inputObj):
     chunks = resp.text.strip().split("\n")
 
     # The final chunk is the complete response
-    temp = ""
+    letter_builder = ""
     for json_string in chunks:
         obj = json.loads(json_string)
-        temp += f"{obj["message"]["content"]}"
-    print(temp)
+        letter_builder += f"{obj["message"]["content"]}"
+    return letter_builder

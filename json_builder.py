@@ -47,7 +47,7 @@ CANONICAL_SECTIONS = {
         "role overview"
     ],
 
-    "responsibilities": [
+    "skills": [
         "responsibilities",
         "key responsibilities",
         "primary responsibilities",
@@ -60,10 +60,7 @@ CANONICAL_SECTIONS = {
         "day to day",
         "your role",
         "job duties",
-        "core duties"
-    ],
-
-    "skills": [
+        "core duties",
         "skills",
         "required skills",
         "technical skills",
